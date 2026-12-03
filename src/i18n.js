@@ -80,7 +80,7 @@ const en = {
   'eco.link': 'Visit sylvode.org',
 
   'dl.title': 'Download',
-  'dl.subtitle': 'v0.9.0-beta.1 prebuilt releases for CLI, Desktop, Admin, and Mobile — plus open-source repositories.',
+  'dl.subtitle': 'v0.9.0-beta.2 prebuilt releases for CLI, Desktop, Admin, and Mobile — plus open-source repositories.',
   'dl.cli.t': 'fluxpeer CLI',
   'dl.cli.d': 'Linux (static musl), macOS, and Windows. Runs control, relay, node, join, and up.',
   'dl.cli.link': 'CLI source',
@@ -193,7 +193,7 @@ const zh = {
   'eco.link': '访问 sylvode.org',
 
   'dl.title': '下载',
-  'dl.subtitle': '提供 CLI、桌面端、管理后台与移动端 v0.9.0-beta.1 预编译包，以及全部开源仓库链接。',
+  'dl.subtitle': '提供 CLI、桌面端、管理后台与移动端 v0.9.0-beta.2 预编译包，以及全部开源仓库链接。',
   'dl.cli.t': 'fluxpeer CLI',
   'dl.cli.d': 'Linux（musl 静态构建）、macOS、Windows。包含 control、relay、node、join、up。',
   'dl.cli.link': 'CLI 源码',

@@ -4,7 +4,7 @@
   let { lang } = $props()
   const tr = (k) => t(lang, k)
 
-  const BETA_TAG = 'v0.9.0-beta.1'
+  const BETA_TAG = 'v0.9.0-beta.2'
 
   const items = [
     {
