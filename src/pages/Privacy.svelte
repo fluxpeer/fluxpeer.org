@@ -1,13 +1,12 @@
 <script>
   import { t } from '../i18n.js'
-  import { ShieldCheck, Server, CreditCard, Smartphone, Mail } from '@lucide/svelte'
+  import { ShieldCheck, Server, Smartphone, Mail } from '@lucide/svelte'
   let { lang } = $props()
   const tr = (k) => t(lang, k)
 
   const sections = [
     { icon: ShieldCheck, t: 'privacy.nologs.t', d: 'privacy.nologs.d' },
     { icon: Server, t: 'privacy.selfhost.t', d: 'privacy.selfhost.d' },
-    { icon: CreditCard, t: 'privacy.hosted.t', d: 'privacy.hosted.d', href: 'https://fluxpeer.com/privacy', link: 'privacy.hosted.link' },
     { icon: Smartphone, t: 'privacy.permissions.t', d: 'privacy.permissions.d' },
     { icon: Mail, t: 'privacy.contact.t', d: 'privacy.contact.d', href: 'mailto:security@fluxpeer.org', linkText: 'security@fluxpeer.org' },
   ]

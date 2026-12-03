@@ -1,7 +1,7 @@
 <script>
   import { t } from '../i18n.js'
-  import { Terminal, Router, ArrowRight, GitFork, Smartphone, Monitor } from '@lucide/svelte'
-  let { lang, COMMERCIAL } = $props()
+  import { Terminal, Router, GitFork, Smartphone, Monitor } from '@lucide/svelte'
+  let { lang } = $props()
   const tr = (k) => t(lang, k)
 
   const items = [
@@ -34,12 +34,4 @@
     {/each}
   </div>
   <p class="mt-4 text-sm text-muted">{tr('dl.binSoon')}</p>
-
-  <!-- GUI → commercial -->
-  <div class="mt-10 rounded-xl border border-line bg-surface2 p-6">
-    <p class="text-muted">{tr('dl.guiNote')}</p>
-    <a href={COMMERCIAL} class="mt-3 inline-flex items-center gap-1.5 text-brand-strong hover:text-accent font-medium">
-      {tr('dl.guiCta')} <ArrowRight size={16} />
-    </a>
-  </div>
 </section>

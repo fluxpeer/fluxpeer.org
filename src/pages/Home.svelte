@@ -1,7 +1,7 @@
 <script>
   import { t } from '../i18n.js'
-  import { Network, Waypoints, Server, Terminal, Router, Cpu, Boxes, ArrowRight, Gauge, MonitorSmartphone, Split, Shuffle } from '@lucide/svelte'
-  let { lang, COMMERCIAL } = $props()
+  import { Network, Waypoints, Server, Terminal, Router, Cpu, Boxes, Gauge, MonitorSmartphone, Split, Shuffle, ExternalLink } from '@lucide/svelte'
+  let { lang } = $props()
   const tr = (k) => t(lang, k)
 
   const why = [
@@ -23,6 +23,12 @@
     { icon: Cpu, k: 'stack.engine' },
     { icon: Boxes, k: 'stack.sdk' },
   ]
+  const family = [
+    { name: 'sylvode.org', k: 'eco.sylvode', href: 'https://sylvode.org' },
+    { name: 'fluxpeer', k: 'eco.fluxpeer', href: '#/', current: true },
+    { name: 'openprx', k: 'eco.openprx', href: 'https://openprx.dev' },
+    { name: 'ramflux', k: 'eco.ramflux', href: 'https://ramflux.org' },
+  ]
 </script>
 
 <!-- Hero -->
@@ -33,7 +39,6 @@
     <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
       <a href="#/download" class="bg-brand hover:bg-brand-strong text-white rounded-lg px-5 py-2.5 font-medium transition">{tr('hero.ctaDownload')}</a>
       <a href="#/docs" class="border border-line hover:bg-surface rounded-lg px-5 py-2.5 transition">{tr('hero.ctaDocs')}</a>
-      <a href={COMMERCIAL} class="text-muted hover:text-fg rounded-lg px-3 py-2.5 inline-flex items-center gap-1.5">{tr('hero.ctaApp')} <ArrowRight size={15} /></a>
     </div>
   </div>
 </section>
@@ -80,18 +85,43 @@
   </div>
 </section>
 
-<!-- Open vs managed -->
+<!-- Sylvode family -->
 <section class="mx-auto max-w-6xl px-5 py-16 border-t border-line">
-  <h2 class="text-2xl font-semibold">{tr('open.title')}</h2>
-  <div class="mt-8 grid md:grid-cols-2 gap-5">
-    <div class="rounded-xl border border-ok/40 bg-surface p-6">
-      <div class="text-ok font-medium text-sm">{tr('open.openLabel')}</div>
-      <p class="mt-3">{tr('open.openItems')}</p>
+  <div class="flex flex-wrap items-baseline justify-between gap-4">
+    <div>
+      <h2 class="text-2xl font-semibold">{tr('eco.title')}</h2>
+      <p class="mt-2 max-w-3xl text-muted leading-relaxed">{tr('eco.desc')}</p>
     </div>
-    <div class="rounded-xl border border-line bg-surface p-6">
-      <div class="text-accent font-medium text-sm">{tr('open.closedLabel')}</div>
-      <p class="mt-3 text-muted">{tr('open.closedItems')}</p>
-    </div>
+    <a
+      href="https://sylvode.org"
+      target="_blank"
+      rel="noreferrer"
+      class="inline-flex items-center gap-1.5 text-sm text-brand-strong hover:text-accent font-medium"
+    >
+      {tr('eco.link')} <ExternalLink size={14} />
+    </a>
   </div>
-  <p class="mt-5 max-w-3xl text-sm text-muted leading-relaxed">{tr('open.note')}</p>
+  <div class="mt-8 grid sm:grid-cols-2 gap-4">
+    {#each family as item}
+      {#if item.current}
+        <div class="rounded-xl border border-brand-strong/50 bg-surface p-5">
+          <div class="text-sm font-semibold text-fg">{item.name}</div>
+          <p class="mt-1.5 text-sm text-muted leading-relaxed">{tr(item.k)}</p>
+        </div>
+      {:else}
+        <a
+          href={item.href}
+          target="_blank"
+          rel="noreferrer"
+          class="group rounded-xl border border-line bg-surface hover:border-brand-strong/40 p-5 transition block"
+        >
+          <div class="flex items-center justify-between gap-2 text-sm font-semibold text-fg group-hover:text-brand-strong transition">
+            <span>{item.name}</span>
+            <ExternalLink size={14} class="text-muted group-hover:text-brand-strong transition" />
+          </div>
+          <p class="mt-1.5 text-sm text-muted leading-relaxed">{tr(item.k)}</p>
+        </a>
+      {/if}
+    {/each}
+  </div>
 </section>

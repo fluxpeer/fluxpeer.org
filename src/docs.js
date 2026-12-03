@@ -16,7 +16,7 @@ export const docs = {
       <p>fluxpeer ships as a static musl binary for Linux, macOS, and Windows builds. The default node configuration directory is <code>/etc/fluxpeer</code>.</p>
       <p>Prebuilt binaries are not published yet. Build from source or use the package/source links on the download page.</p>
       <h2>Licensing</h2>
-      <p>The engine, CLI, OpenWrt package, and SDK are BSD-3-Clause. The mobile and desktop GUI clients are AGPL-3.0. The hosted service plane is proprietary.</p>
+      <p>The engine, CLI, OpenWrt package, and SDK are BSD-3-Clause. The mobile and desktop GUI clients are AGPL-3.0.</p>
     `,
     join: `
       <h2>Join a network</h2>
@@ -99,7 +99,7 @@ export const docs = {
       <p>fluxpeer 以静态 musl 二进制形式面向 Linux、macOS、Windows 构建。默认节点配置目录是 <code>/etc/fluxpeer</code>。</p>
       <p>预编译二进制尚未发布。请从源码构建,或使用下载页上的软件包/源码链接。</p>
       <h2>许可证</h2>
-      <p>引擎、CLI、OpenWrt 软件包和 SDK 使用 BSD-3-Clause。移动与桌面 GUI 客户端使用 AGPL-3.0。托管服务面是专有的。</p>
+      <p>引擎、CLI、OpenWrt 软件包和 SDK 使用 BSD-3-Clause。移动与桌面 GUI 客户端使用 AGPL-3.0。</p>
     `,
     join: `
       <h2>加入网络</h2>

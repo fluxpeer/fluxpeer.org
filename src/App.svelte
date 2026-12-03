@@ -7,8 +7,6 @@
   import { UI_LANGS, isRtl, t } from './i18n.js'
   import { Menu, X } from '@lucide/svelte'
 
-  const COMMERCIAL = 'https://fluxpeer.com'
-
   let lang = $state(localStorage.getItem('fp_lang') || 'en')
   let route = $state(location.hash.replace(/^#/, '') || '/')
   let menuOpen = $state(false)
@@ -52,9 +50,6 @@
       <a href="https://github.com/fluxpeer" target="_blank" rel="noreferrer" class="hidden md:inline-block text-sm text-muted hover:text-fg">
         {tr('nav.github')}
       </a>
-      <a href={COMMERCIAL} class="hidden md:inline-block text-sm bg-brand hover:bg-brand-strong text-white rounded-md px-3 py-1.5 transition">
-        {tr('nav.getApp')}
-      </a>
       <button class="md:hidden text-muted hover:text-fg" onclick={() => (menuOpen = !menuOpen)} aria-label="Menu">
         {#if menuOpen}<X size={20} />{:else}<Menu size={20} />{/if}
       </button>
@@ -65,7 +60,6 @@
         <a href="#/download" class="text-muted hover:text-fg">{tr('nav.download')}</a>
         <a href="#/privacy" class="text-muted hover:text-fg">{tr('nav.privacy')}</a>
         <a href="https://github.com/fluxpeer" target="_blank" rel="noreferrer" class="text-muted hover:text-fg">{tr('nav.github')}</a>
-        <a href={COMMERCIAL} class="bg-brand hover:bg-brand-strong text-white rounded-md px-3 py-2 text-center transition">{tr('nav.getApp')}</a>
       </div>
     {/if}
   </header>
@@ -74,11 +68,11 @@
     {#if section === 'docs'}
       <Docs {lang} {route} />
     {:else if section === 'download'}
-      <Download {lang} {COMMERCIAL} />
+      <Download {lang} />
     {:else if section === 'privacy'}
       <Privacy {lang} />
     {:else}
-      <Home {lang} {COMMERCIAL} />
+      <Home {lang} />
     {/if}
   </main>
 
@@ -87,7 +81,9 @@
       <div>
         <a href="#/" class="flex items-center gap-2.5 font-semibold text-lg"><Mark size={24} /> fluxpeer</a>
         <p class="mt-3 text-sm text-muted max-w-xs leading-relaxed">{tr('footer.tagline')}</p>
-        <p class="mt-4 text-xs text-muted">{tr('footer.rights')}</p>
+        <p class="mt-4 text-xs text-muted">
+          {tr('footer.rights')} · <a class="hover:text-fg underline underline-offset-2" href="https://sylvode.org" target="_blank" rel="noreferrer">sylvode.org</a>
+        </p>
       </div>
       <div>
         <div class="text-sm font-semibold mb-3">{tr('footer.product')}</div>
@@ -95,7 +91,6 @@
           <li><a class="hover:text-fg" href="#/docs">{tr('nav.docs')}</a></li>
           <li><a class="hover:text-fg" href="#/download">{tr('nav.download')}</a></li>
           <li><a class="hover:text-fg" href="#/privacy">{tr('footer.privacy')}</a></li>
-          <li><a class="hover:text-fg" href={COMMERCIAL}>{tr('footer.app')}</a></li>
         </ul>
       </div>
       <div>
@@ -109,9 +104,9 @@
       <div>
         <div class="text-sm font-semibold mb-3">{tr('footer.ecosystem')}</div>
         <ul class="space-y-2.5 text-sm text-muted">
+          <li><a class="hover:text-fg" href="https://sylvode.org" target="_blank" rel="noreferrer">sylvode.org</a></li>
           <li><a class="hover:text-fg" href="https://openprx.dev" target="_blank" rel="noreferrer">openprx</a></li>
           <li><a class="hover:text-fg" href="https://ramflux.org" target="_blank" rel="noreferrer">ramflux</a></li>
-          <li><a class="hover:text-fg" href={COMMERCIAL} target="_blank" rel="noreferrer">fluxpeer.com</a></li>
         </ul>
       </div>
     </div>
