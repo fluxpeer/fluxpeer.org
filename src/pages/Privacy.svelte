@@ -13,18 +13,20 @@
 </script>
 
 <section class="mx-auto max-w-4xl px-5 py-16">
-  <h1 class="text-3xl font-bold">{tr('privacy.title')}</h1>
+  <h1 class="text-3xl font-semibold text-fg">{tr('privacy.title')}</h1>
   <p class="mt-3 text-muted leading-relaxed">{tr('privacy.subtitle')}</p>
 
   <div class="mt-8 space-y-4">
     {#each sections as section}
-      <div class="rounded-xl border border-line bg-surface p-6 flex items-start gap-4">
-        <section.icon size={22} class="text-brand-strong mt-1 shrink-0" />
+      <div class="rounded-[10px] border border-line bg-card p-6 flex items-start gap-4">
+        <div class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] bg-surface text-fg">
+          <section.icon size={19} />
+        </div>
         <div>
-          <h2 class="font-semibold">{tr(section.t)}</h2>
+          <h2 class="text-[17px] font-semibold text-fg">{tr(section.t)}</h2>
           <p class="mt-2 text-sm text-muted leading-relaxed">{tr(section.d)}</p>
           {#if section.href}
-            <a href={section.href} target="_blank" rel="noreferrer" class="mt-3 inline-block text-sm text-brand-strong hover:text-accent">
+            <a href={section.href} target="_blank" rel="noreferrer" class="mt-3 inline-block text-sm font-medium text-fg underline underline-offset-4 hover:opacity-80">
               {section.link ? tr(section.link) : section.linkText}
             </a>
           {/if}

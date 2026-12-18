@@ -34,23 +34,26 @@
 <!-- Hero -->
 <section class="hero-glow">
   <div class="mx-auto max-w-6xl px-5 pt-20 pb-16 text-center">
-    <span class="inline-block text-xs text-accent border border-line rounded-full px-3 py-1 mb-7">{tr('hero.badge')}</span>
-    <p class="max-w-2xl mx-auto text-[21px] text-muted leading-relaxed">{tr('hero.subtitle')}</p>
-    <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
-      <a href="#/download" class="bg-brand hover:bg-brand-strong text-white rounded-lg px-5 py-2.5 font-medium transition">{tr('hero.ctaDownload')}</a>
-      <a href="#/docs" class="border border-line hover:bg-surface rounded-lg px-5 py-2.5 transition">{tr('hero.ctaDocs')}</a>
+    <span class="inline-block rounded-lg border border-line-strong bg-surface px-3 py-1 text-xs font-medium text-fg mb-6">{tr('hero.badge')}</span>
+    <h1 class="mx-auto max-w-3xl whitespace-pre-line text-3xl sm:text-5xl font-semibold tracking-tight text-fg leading-tight">{tr('hero.title')}</h1>
+    <p class="mt-5 max-w-2xl mx-auto text-base sm:text-lg text-muted leading-relaxed">{tr('hero.subtitle')}</p>
+    <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+      <a href="#/download" class="rounded-lg bg-primary hover:bg-primary-hover text-on-primary px-5 py-2.5 text-sm font-medium transition-colors">{tr('hero.ctaDownload')}</a>
+      <a href="#/docs" class="rounded-lg border border-line-strong bg-card hover:bg-selected text-fg px-5 py-2.5 text-sm font-medium transition-colors">{tr('hero.ctaDocs')}</a>
     </div>
   </div>
 </section>
 
 <!-- Why -->
 <section class="mx-auto max-w-6xl px-5 py-16">
-  <h2 class="text-2xl font-semibold mb-8">{tr('why.title')}</h2>
+  <h2 class="text-2xl font-semibold text-fg mb-8">{tr('why.title')}</h2>
   <div class="grid md:grid-cols-3 gap-5">
     {#each why as f}
-      <div class="rounded-xl border border-line bg-surface p-6">
-        <f.icon size={22} class="text-brand-strong" />
-        <h3 class="mt-4 font-semibold">{tr(f.t)}</h3>
+      <div class="rounded-[10px] border border-line bg-card p-6">
+        <div class="inline-flex h-9 w-9 items-center justify-center rounded-[6px] bg-surface text-fg">
+          <f.icon size={19} />
+        </div>
+        <h3 class="mt-4 text-[17px] font-semibold text-fg">{tr(f.t)}</h3>
         <p class="mt-2 text-sm text-muted leading-relaxed">{tr(f.d)}</p>
       </div>
     {/each}
@@ -59,12 +62,14 @@
 
 <!-- Capabilities -->
 <section class="mx-auto max-w-6xl px-5 py-16 border-t border-line">
-  <h2 class="text-2xl font-semibold mb-8">{tr('caps.title')}</h2>
+  <h2 class="text-2xl font-semibold text-fg mb-8">{tr('caps.title')}</h2>
   <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
     {#each caps as c}
-      <div class="rounded-xl border border-line bg-surface p-5">
-        <c.icon size={20} class="text-accent" />
-        <h3 class="mt-3 font-semibold text-[15px]">{tr(c.t)}</h3>
+      <div class="rounded-[10px] border border-line bg-card p-5">
+        <div class="inline-flex h-8 w-8 items-center justify-center rounded-[6px] bg-surface text-fg">
+          <c.icon size={17} />
+        </div>
+        <h3 class="mt-3 font-semibold text-[15px] text-fg">{tr(c.t)}</h3>
         <p class="mt-1.5 text-sm text-muted leading-relaxed">{tr(c.d)}</p>
       </div>
     {/each}
@@ -73,13 +78,15 @@
 
 <!-- Open stack -->
 <section class="mx-auto max-w-6xl px-5 py-16 border-t border-line">
-  <h2 class="text-2xl font-semibold">{tr('stack.title')}</h2>
+  <h2 class="text-2xl font-semibold text-fg">{tr('stack.title')}</h2>
   <p class="mt-2 text-muted">{tr('stack.desc')}</p>
   <div class="mt-8 grid sm:grid-cols-2 gap-4">
     {#each stack as s}
-      <div class="flex items-start gap-3 rounded-lg border border-line bg-surface p-4">
-        <s.icon size={20} class="text-accent mt-0.5 shrink-0" />
-        <span class="text-sm">{tr(s.k)}</span>
+      <div class="flex items-start gap-3 rounded-[10px] border border-line bg-card p-4">
+        <div class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] bg-surface text-fg">
+          <s.icon size={17} />
+        </div>
+        <span class="text-sm text-fg leading-relaxed">{tr(s.k)}</span>
       </div>
     {/each}
   </div>
@@ -89,14 +96,14 @@
 <section class="mx-auto max-w-6xl px-5 py-16 border-t border-line">
   <div class="flex flex-wrap items-baseline justify-between gap-4">
     <div>
-      <h2 class="text-2xl font-semibold">{tr('eco.title')}</h2>
+      <h2 class="text-2xl font-semibold text-fg">{tr('eco.title')}</h2>
       <p class="mt-2 max-w-3xl text-muted leading-relaxed">{tr('eco.desc')}</p>
     </div>
     <a
       href="https://sylvode.org"
       target="_blank"
       rel="noreferrer"
-      class="inline-flex items-center gap-1.5 text-sm text-brand-strong hover:text-accent font-medium"
+      class="inline-flex items-center gap-1.5 text-sm text-fg font-medium hover:underline underline-offset-4"
     >
       {tr('eco.link')} <ExternalLink size={14} />
     </a>
@@ -104,7 +111,7 @@
   <div class="mt-8 grid sm:grid-cols-2 gap-4">
     {#each family as item}
       {#if item.current}
-        <div class="rounded-xl border border-brand-strong/50 bg-surface p-5">
+        <div class="rounded-[10px] border border-line-strong bg-selected/60 p-5">
           <div class="text-sm font-semibold text-fg">{item.name}</div>
           <p class="mt-1.5 text-sm text-muted leading-relaxed">{tr(item.k)}</p>
         </div>
@@ -113,11 +120,11 @@
           href={item.href}
           target="_blank"
           rel="noreferrer"
-          class="group rounded-xl border border-line bg-surface hover:border-brand-strong/40 p-5 transition block"
+          class="group rounded-[10px] border border-line bg-card hover:border-line-strong p-5 transition-colors block"
         >
-          <div class="flex items-center justify-between gap-2 text-sm font-semibold text-fg group-hover:text-brand-strong transition">
+          <div class="flex items-center justify-between gap-2 text-sm font-semibold text-fg">
             <span>{item.name}</span>
-            <ExternalLink size={14} class="text-muted group-hover:text-brand-strong transition" />
+            <ExternalLink size={14} class="text-muted group-hover:text-fg transition-colors" />
           </div>
           <p class="mt-1.5 text-sm text-muted leading-relaxed">{tr(item.k)}</p>
         </a>

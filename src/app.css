@@ -1,48 +1,178 @@
 @import "tailwindcss";
 
-/* fluxpeer brand — dark indigo, aligned with openprx.dev (see ../brand/). */
-@theme {
-  --color-bg: #07080c;
-  --color-surface: #0f1220;
-  --color-surface2: #12162a;
-  --color-line: #232a44;
-  --color-fg: #f2f5ff;
-  --color-muted: #a0abc8;
-  --color-brand: #6366f1;
-  --color-brand-strong: #818cf8;
-  --color-accent: #a5b4fc;
-  --color-ok: #34d399;
-  --color-warn: #fbbf24;
-  --color-danger: #f87171;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+/* Sylvode / Ramflux "Grok Titanium" (Palette F) — Light & Dark design tokens. */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --rf-bg: #F7F8FA;
+  --rf-nav: #EFF1F5;
+  --rf-surface: #E7EAF0;
+  --rf-card: #FFFFFF;
+  --rf-overlay: #FFFFFF;
+  --rf-input: #FFFFFF;
+  --rf-selected: #DFE4EC;
+  --rf-shadow: rgba(0, 0, 0, 0.12);
+
+  --rf-fg: #0F1115;
+  --rf-muted: #525866;
+  --rf-control: #666D7C;
+
+  --rf-primary: #0F1115;
+  --rf-primary-hover: #1F2430;
+  --rf-on-primary: #FFFFFF;
+
+  --rf-line-soft: #E6EAF1;
+  --rf-line: #D5DBE5;
+  --rf-line-nav: #D2D8E3;
+  --rf-line-strong: #BAC2D0;
+  --rf-input-border: #7E8696;
+  --rf-focus: #0F1115;
+
+  --rf-ok: #16794F;
+  --rf-ok-bg: #E6F4EC;
+  --rf-warn: #B25E09;
+  --rf-warn-bg: #FDF2E2;
+  --rf-danger: #C62828;
+  --rf-danger-bg: #FDECEC;
+  --rf-info: #2A78D6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --rf-bg: #0A0B0E;
+    --rf-nav: #111318;
+    --rf-surface: #181B22;
+    --rf-card: #1E222B;
+    --rf-overlay: #1E222B;
+    --rf-input: #151820;
+    --rf-selected: #262B36;
+    --rf-shadow: rgba(0, 0, 0, 0.48);
+
+    --rf-fg: #F5F7FA;
+    --rf-muted: #98A0AE;
+    --rf-control: #8B93A3;
+
+    --rf-primary: #F5F7FA;
+    --rf-primary-hover: #E6EAF2;
+    --rf-on-primary: #0A0B0E;
+
+    --rf-line-soft: #1C2029;
+    --rf-line: #272C37;
+    --rf-line-nav: #222732;
+    --rf-line-strong: #3E4554;
+    --rf-input-border: #626B7D;
+    --rf-focus: #F5F7FA;
+
+    --rf-ok: #34C77B;
+    --rf-ok-bg: #11261B;
+    --rf-warn: #F0A33A;
+    --rf-warn-bg: #2B2010;
+    --rf-danger: #F05252;
+    --rf-danger-bg: #2E1618;
+    --rf-info: #3987E5;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --rf-bg: #0A0B0E;
+  --rf-nav: #111318;
+  --rf-surface: #181B22;
+  --rf-card: #1E222B;
+  --rf-overlay: #1E222B;
+  --rf-input: #151820;
+  --rf-selected: #262B36;
+  --rf-shadow: rgba(0, 0, 0, 0.48);
+
+  --rf-fg: #F5F7FA;
+  --rf-muted: #98A0AE;
+  --rf-control: #8B93A3;
+
+  --rf-primary: #F5F7FA;
+  --rf-primary-hover: #E6EAF2;
+  --rf-on-primary: #0A0B0E;
+
+  --rf-line-soft: #1C2029;
+  --rf-line: #272C37;
+  --rf-line-nav: #222732;
+  --rf-line-strong: #3E4554;
+  --rf-input-border: #626B7D;
+  --rf-focus: #F5F7FA;
+
+  --rf-ok: #34C77B;
+  --rf-ok-bg: #11261B;
+  --rf-warn: #F0A33A;
+  --rf-warn-bg: #2B2010;
+  --rf-danger: #F05252;
+  --rf-danger-bg: #2E1618;
+  --rf-info: #3987E5;
+}
+
+@theme inline {
+  --font-sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-bg: var(--rf-bg);
+  --color-nav: var(--rf-nav);
+  --color-surface: var(--rf-surface);
+  --color-card: var(--rf-card);
+  --color-input: var(--rf-input);
+  --color-selected: var(--rf-selected);
+  --color-fg: var(--rf-fg);
+  --color-muted: var(--rf-muted);
+  --color-control: var(--rf-control);
+  --color-primary: var(--rf-primary);
+  --color-primary-hover: var(--rf-primary-hover);
+  --color-on-primary: var(--rf-on-primary);
+  --color-line-soft: var(--rf-line-soft);
+  --color-line: var(--rf-line);
+  --color-line-nav: var(--rf-line-nav);
+  --color-line-strong: var(--rf-line-strong);
+  --color-input-border: var(--rf-input-border);
+  --color-focus: var(--rf-focus);
+  --color-ok: var(--rf-ok);
+  --color-ok-bg: var(--rf-ok-bg);
+  --color-warn: var(--rf-warn);
+  --color-warn-bg: var(--rf-warn-bg);
+  --color-danger: var(--rf-danger);
+  --color-danger-bg: var(--rf-danger-bg);
+  --color-info: var(--rf-info);
 }
 
 html,
 body {
-  background: var(--color-bg);
-  color: var(--color-fg);
+  background: var(--rf-bg);
+  color: var(--rf-fg);
   font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
   margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[dir="rtl"] body {
+  line-height: 1.65;
 }
 
 a { color: inherit; text-decoration: none; }
 
 :focus-visible {
-  outline: 2px solid var(--color-brand-strong);
+  outline: 2px solid var(--rf-focus);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
-/* Subtle radial glow behind the hero, openprx-style. */
+/* Subtle cool-titanium radial wash behind the hero. */
 .hero-glow {
   background:
-    radial-gradient(60% 50% at 50% 0%, color-mix(in oklab, var(--color-brand) 22%, transparent), transparent 70%);
+    radial-gradient(60% 55% at 50% 0%, color-mix(in oklab, var(--rf-info) 11%, transparent), transparent 72%);
 }
 
 .docs-content h2 {
-  color: var(--color-fg);
+  color: var(--rf-fg);
   font-size: 1.25rem;
-  font-weight: 650;
+  font-weight: 600;
   margin: 1.5rem 0 0.75rem;
 }
 
@@ -63,26 +193,32 @@ a { color: inherit; text-decoration: none; }
 
 .docs-content ul,
 .docs-content ol {
-  padding-left: 1.25rem;
+  padding-inline-start: 1.25rem;
 }
 
 .docs-content ul { list-style: disc; }
 .docs-content ol { list-style: decimal; }
 
 .docs-content code {
-  color: var(--color-accent);
-  background: var(--color-surface2);
-  border: 1px solid var(--color-line);
-  border-radius: 0.35rem;
-  padding: 0.08rem 0.28rem;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  color: var(--rf-fg);
+  background: var(--rf-surface);
+  border: 1px solid var(--rf-line);
+  border-radius: 6px;
+  padding: 0.08rem 0.32rem;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .docs-content pre {
   overflow: auto;
-  background: var(--color-bg);
-  border: 1px solid var(--color-line);
-  border-radius: 0.75rem;
-  padding: 1rem;
+  background: var(--rf-bg);
+  border: 1px solid var(--rf-line);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  direction: ltr;
+  text-align: left;
 }
 
 .docs-content pre code {
