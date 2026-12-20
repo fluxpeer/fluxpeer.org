@@ -61,6 +61,17 @@ const en = {
   'caps.subnet.t': 'Subnet routing',
   'caps.subnet.d': 'Expose an entire LAN to the mesh from a single node or router.',
 
+  'security.title': 'Hybrid post-quantum TLS',
+  'security.desc':
+    'Control-plane and relay links optionally enforce TLS 1.3 with X25519MLKEM768 under versioned security policies, kept explicitly separate from peer-to-peer tunnel confidentiality.',
+  'security.link': 'Read security policy docs',
+  'security.links.t': 'Control & relay links (X25519MLKEM768)',
+  'security.links.d':
+    'Configure control_tls and relay_tls_when_used independently across legacy, verified-tls13, hybrid-preferred, and hybrid-required modes. Strict modes verify certificates and hostnames, disable 0-RTT and session resumption, and close non-compliant handshakes before sending application bytes.',
+  'security.boundary.t': 'Fail-closed peer-to-peer boundary',
+  'security.boundary.d':
+    'End-to-end peer-to-peer hybrid confidentiality is not yet enabled in production. Peer tunnels continue using classical WireGuard-compatible Noise cryptography, and relay hybrid TLS covers only the node-to-relay hop. Requesting hybrid-required for peer confidentiality fails closed rather than silently downgrading.',
+
   'stack.title': 'The open stack',
   'stack.desc': 'BSD-3-Clause licensed core, written in Rust. Build it, audit it, and run it yourself.',
   'stack.cli': 'CLI — join, run, and manage your networks entirely from the terminal.',
@@ -115,6 +126,7 @@ const en = {
   'docs.usage.openwrt': 'OpenWrt',
   'docs.usage.exit': 'Exit node and split tunnel',
   'docs.usage.selfhost': 'Self-hosting (control and relay)',
+  'docs.usage.security': 'Hybrid post-quantum TLS',
   'docs.dev.arch': 'Architecture',
   'docs.dev.protocol': 'Protocol',
   'docs.dev.build': 'Build from source',
@@ -185,6 +197,17 @@ const zh = {
   'caps.subnet.t': '子网路由',
   'caps.subnet.d': '用一个节点或路由器，把整个局域网接入 mesh。',
 
+  'security.title': '后量子混合 TLS',
+  'security.desc':
+    '控制面与中继链路支持按版本化安全策略可选启用基于 X25519MLKEM768 的 TLS 1.3 混合密钥交换，并与节点间点对点隧道保密性明确分离。',
+  'security.link': '查看安全策略文档',
+  'security.links.t': '控制面与中继链路（X25519MLKEM768）',
+  'security.links.d':
+    '可分别为 control_tls 与 relay_tls_when_used 配置 legacy、verified-tls13、hybrid-preferred 或 hybrid-required 模式。严格模式强制校验证书与主机名、禁用 0-RTT 与会话恢复，并在发送任何业务字节前拒绝不合规握手。',
+  'security.boundary.t': '点对点端到端保密性的 Fail-Closed 边界',
+  'security.boundary.d':
+    '端到端节点间后量子混合保密性尚未在生产环境启用。节点间隧道继续使用兼容 WireGuard 的经典 Noise 加密，中继混合 TLS 仅保护节点到中继服务器的传输跳。对点对点保密性要求 hybrid-required 时会按 fail-closed 阻断，而不会静默降级。',
+
   'stack.title': '开源技术栈',
   'stack.desc': '核心采用 BSD-3-Clause 许可，Rust 编写。自己构建、自己审计、自己运行。',
   'stack.cli': 'CLI —— 在终端里完成加入、运行与管理网络的全部操作。',
@@ -239,6 +262,7 @@ const zh = {
   'docs.usage.openwrt': 'OpenWrt',
   'docs.usage.exit': '出口节点与分流',
   'docs.usage.selfhost': '自托管（控制面与中继）',
+  'docs.usage.security': '后量子混合 TLS',
   'docs.dev.arch': '架构',
   'docs.dev.protocol': '协议',
   'docs.dev.build': '从源码构建',

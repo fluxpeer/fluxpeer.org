@@ -1,6 +1,6 @@
 <script>
   import { t } from '../i18n.js'
-  import { Network, Waypoints, Server, Terminal, Router, Cpu, Boxes, Gauge, MonitorSmartphone, Split, Shuffle, ExternalLink } from '@lucide/svelte'
+  import { Network, Waypoints, Server, Terminal, Router, Cpu, Boxes, Gauge, MonitorSmartphone, Split, Shuffle, ExternalLink, ShieldCheck, ShieldAlert } from '@lucide/svelte'
   let { lang } = $props()
   const tr = (k) => t(lang, k)
 
@@ -22,6 +22,10 @@
     { icon: Router, k: 'stack.openwrt' },
     { icon: Cpu, k: 'stack.engine' },
     { icon: Boxes, k: 'stack.sdk' },
+  ]
+  const security = [
+    { icon: ShieldCheck, t: 'security.links.t', d: 'security.links.d' },
+    { icon: ShieldAlert, t: 'security.boundary.t', d: 'security.boundary.d' },
   ]
   const family = [
     { name: 'sylvode.org', k: 'eco.sylvode', href: 'https://sylvode.org' },
@@ -71,6 +75,30 @@
         </div>
         <h3 class="mt-3 font-semibold text-[15px] text-fg">{tr(c.t)}</h3>
         <p class="mt-1.5 text-sm text-muted leading-relaxed">{tr(c.d)}</p>
+      </div>
+    {/each}
+  </div>
+</section>
+
+<!-- Hybrid post-quantum TLS -->
+<section class="mx-auto max-w-6xl px-5 py-16 border-t border-line">
+  <div class="flex flex-wrap items-baseline justify-between gap-4">
+    <div>
+      <h2 class="text-2xl font-semibold text-fg">{tr('security.title')}</h2>
+      <p class="mt-2 max-w-3xl text-muted leading-relaxed">{tr('security.desc')}</p>
+    </div>
+    <a href="#/docs/usage/security" class="text-sm text-fg font-medium hover:underline underline-offset-4">
+      {tr('security.link')}
+    </a>
+  </div>
+  <div class="mt-8 grid md:grid-cols-2 gap-5">
+    {#each security as item}
+      <div class="rounded-[10px] border border-line bg-card p-6">
+        <div class="inline-flex h-8 w-8 items-center justify-center rounded-[6px] bg-surface text-fg">
+          <item.icon size={17} />
+        </div>
+        <h3 class="mt-3 font-semibold text-[15px] text-fg">{tr(item.t)}</h3>
+        <p class="mt-1.5 text-sm text-muted leading-relaxed">{tr(item.d)}</p>
       </div>
     {/each}
   </div>

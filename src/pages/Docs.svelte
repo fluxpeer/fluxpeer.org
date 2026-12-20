@@ -15,6 +15,7 @@
         ['openwrt', 'docs.usage.openwrt'],
         ['exit', 'docs.usage.exit'],
         ['selfhost', 'docs.usage.selfhost'],
+        ['security', 'docs.usage.security'],
       ],
     },
     {
