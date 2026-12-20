@@ -61,16 +61,19 @@ const en = {
   'caps.subnet.t': 'Subnet routing',
   'caps.subnet.d': 'Expose an entire LAN to the mesh from a single node or router.',
 
-  'security.title': 'Hybrid post-quantum TLS',
+  'security.title': 'Post-quantum security',
   'security.desc':
-    'Control-plane and relay links optionally enforce TLS 1.3 with X25519MLKEM768 under versioned security policies, kept explicitly separate from peer-to-peer tunnel confidentiality.',
-  'security.link': 'Read security policy docs',
-  'security.links.t': 'Control & relay links (X25519MLKEM768)',
+    'End-to-end post-quantum protection across control links, relays, peer tunnels, and device authentication using standard primitives (rustls + aws-lc-rs, RFC 10024 X25519MLKEM768, RFC 8446 §7.5 key export, and NIST FIPS 204 ML-DSA-65) with zero custom cryptography. Fluxpeer does not claim FIPS 140 module certification.',
+  'security.link': 'Read post-quantum security docs',
+  'security.links.t': 'Control & relay TLS (X25519MLKEM768)',
   'security.links.d':
-    'Configure control_tls and relay_tls_when_used independently across legacy, verified-tls13, hybrid-preferred, and hybrid-required modes. Strict modes verify certificates and hostnames, disable 0-RTT and session resumption, and close non-compliant handshakes before sending application bytes.',
-  'security.boundary.t': 'Fail-closed peer-to-peer boundary',
-  'security.boundary.d':
-    'End-to-end peer-to-peer hybrid confidentiality is not yet enabled in production. Peer tunnels continue using classical WireGuard-compatible Noise cryptography, and relay hybrid TLS covers only the node-to-relay hop. Requesting hybrid-required for peer confidentiality fails closed rather than silently downgrading.',
+    'Configure control_tls and relay_tls_when_used independently across legacy, verified-tls13, hybrid-preferred, and hybrid-required modes. Strict modes enforce TLS 1.3 certificate and hostname checks, disable 0-RTT and session resumption, and fail closed before sending application bytes.',
+  'security.e2e.t': 'End-to-end peer hybrid confidentiality',
+  'security.e2e.d':
+    'Peers run a mutual TLS 1.3 X25519MLKEM768 carrier over direct TCP or tunneled blindly through a relay via opaque FPQ1 frames (the relay forwards ciphertext only) and inject an RFC 8446 §7.5 exported 32-byte PSK into the WireGuard-compatible Noise IKpsk2 tunnel across UDP direct, TCP direct, and Relay transports.',
+  'security.auth.t': 'ML-DSA-65 device authentication',
+  'security.auth.d':
+    'Devices carry NIST FIPS 204 ML-DSA-65 identities alongside Curve25519 keys, verified during enrollment proof-of-possession and mutual peer attestation. Under peer_authentication = pq-required, classical-only or tampered peers fail closed with zero business bytes sent.',
 
   'stack.title': 'The open stack',
   'stack.desc': 'BSD-3-Clause licensed core, written in Rust. Build it, audit it, and run it yourself.',
@@ -126,7 +129,7 @@ const en = {
   'docs.usage.openwrt': 'OpenWrt',
   'docs.usage.exit': 'Exit node and split tunnel',
   'docs.usage.selfhost': 'Self-hosting (control and relay)',
-  'docs.usage.security': 'Hybrid post-quantum TLS',
+  'docs.usage.security': 'Post-quantum security',
   'docs.dev.arch': 'Architecture',
   'docs.dev.protocol': 'Protocol',
   'docs.dev.build': 'Build from source',
@@ -197,16 +200,19 @@ const zh = {
   'caps.subnet.t': '子网路由',
   'caps.subnet.d': '用一个节点或路由器，把整个局域网接入 mesh。',
 
-  'security.title': '后量子混合 TLS',
+  'security.title': '后量子安全',
   'security.desc':
-    '控制面与中继链路支持按版本化安全策略可选启用基于 X25519MLKEM768 的 TLS 1.3 混合密钥交换，并与节点间点对点隧道保密性明确分离。',
-  'security.link': '查看安全策略文档',
-  'security.links.t': '控制面与中继链路（X25519MLKEM768）',
+    '基于经过验证的标准密码原语（rustls + aws-lc-rs、RFC 10024 X25519MLKEM768、RFC 8446 §7.5 密钥导出与 NIST FIPS 204 ML-DSA-65）提供覆盖控制面、中继跳、节点间端到端隧道与设备认证的后量子保护，零自创密码学。Fluxpeer 不宣称 FIPS 140 模块认证。',
+  'security.link': '查看后量子安全文档',
+  'security.links.t': '控制面与中继 TLS（X25519MLKEM768）',
   'security.links.d':
-    '可分别为 control_tls 与 relay_tls_when_used 配置 legacy、verified-tls13、hybrid-preferred 或 hybrid-required 模式。严格模式强制校验证书与主机名、禁用 0-RTT 与会话恢复，并在发送任何业务字节前拒绝不合规握手。',
-  'security.boundary.t': '点对点端到端保密性的 Fail-Closed 边界',
-  'security.boundary.d':
-    '端到端节点间后量子混合保密性尚未在生产环境启用。节点间隧道继续使用兼容 WireGuard 的经典 Noise 加密，中继混合 TLS 仅保护节点到中继服务器的传输跳。对点对点保密性要求 hybrid-required 时会按 fail-closed 阻断，而不会静默降级。',
+    '可分别为 control_tls 与 relay_tls_when_used 配置 legacy、verified-tls13、hybrid-preferred 或 hybrid-required 模式。严格模式强制 TLS 1.3 证书与主机名校验、禁用 0-RTT 与会话恢复，并在发送业务字节前 fail-closed 拦截不合规握手。',
+  'security.e2e.t': '节点间端到端混合保密',
+  'security.e2e.d':
+    '节点间直接经直连 TCP 或通过中继以不透明 FPQ1 帧盲转发（中继仅转发密文，不终止对端 TLS）完成双向 TLS 1.3 X25519MLKEM768 握手，并通过 RFC 8446 §7.5 导出 32 字节 PSK 注入兼容 WireGuard 的 Noise IKpsk2 隧道，覆盖 UDP 直连、TCP 直连与中继数据面。',
+  'security.auth.t': 'ML-DSA-65 设备身份认证',
+  'security.auth.d':
+    '每台设备在 Curve25519 密钥之外持有 NIST FIPS 204 ML-DSA-65 身份密钥，在入网所有权证明与节点间双向鉴证中校验。在 peer_authentication = pq-required 下，仅经典或签名被篡改的对端按 fail-closed 阻断，零业务字节透传。',
 
   'stack.title': '开源技术栈',
   'stack.desc': '核心采用 BSD-3-Clause 许可，Rust 编写。自己构建、自己审计、自己运行。',
@@ -262,7 +268,7 @@ const zh = {
   'docs.usage.openwrt': 'OpenWrt',
   'docs.usage.exit': '出口节点与分流',
   'docs.usage.selfhost': '自托管（控制面与中继）',
-  'docs.usage.security': '后量子混合 TLS',
+  'docs.usage.security': '后量子安全',
   'docs.dev.arch': '架构',
   'docs.dev.protocol': '协议',
   'docs.dev.build': '从源码构建',

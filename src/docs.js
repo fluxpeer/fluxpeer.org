@@ -69,32 +69,31 @@ fluxpeer uninstall</code></pre>
       <h2>Self-hosting control and relay</h2>
       <p>One <code>fluxpeer</code> binary can run the control plane and relay. The control plane defaults to local SQLite; set <code>DATABASE_URL</code> to use PostgreSQL.</p>
       <p>Relevant environment variables include <code>FLUXPEER_CONTROL_ADDR</code>, <code>FLUXPEER_RELAY_ADDR</code>, and <code>FLUXPEER_ADMIN_PASSWORD</code>.</p>
-      <p>To enforce TLS 1.3 or hybrid post-quantum TLS (<code>X25519MLKEM768</code>) on control-plane links, bind <code>control-server</code> to loopback and terminate TLS at a reverse proxy. See <a href="#/docs/usage/security">Hybrid post-quantum TLS</a> for policy modes and verification.</p>
+      <p>For TLS 1.3 and hybrid post-quantum TLS (<code>X25519MLKEM768</code>), configure native control TLS via <code>FLUXPEER_CONTROL_TLS_CERT</code> / <code>FLUXPEER_CONTROL_TLS_KEY</code> / <code>FLUXPEER_CONTROL_TLS_MODE</code> (or an external TLS 1.3 terminator) and relay AnyTLS via <code>FLUXPEER_RELAY_TLS_*</code>. See <a href="#/docs/usage/security">Post-quantum security</a> for full policy and verification details.</p>
       <p>Use <code>fluxpeer ctl</code> or the self-hosted Admin console to manage networks, devices, invites, and routes.</p>
     `,
     security: `
-      <h2>Scope</h2>
-      <p>Fluxpeer supports optional post-quantum hybrid TLS 1.3 using RFC 10024 <code>X25519MLKEM768</code> on two transport hops, configured independently in a versioned network security policy (<code>schema_version = 1</code>, monotonic <code>policy_revision</code>):</p>
+      <h2>Architecture &amp; standard primitives</h2>
+      <p>Fluxpeer provides end-to-end post-quantum security across control-plane links, relay hops, peer-to-peer tunnels, and device authentication using vetted standard primitives (<code>rustls</code> + <code>aws-lc-rs</code>, RFC 10024 <code>X25519MLKEM768</code>, RFC 8446 §7.5 key export, and NIST FIPS 204 <code>ML-DSA-65</code>) with zero custom cryptography. <strong>Fluxpeer does not claim FIPS 140 module certification.</strong></p>
+      <p>Default server, desktop, and CLI builds enable both <code>tls-hybrid</code> (<code>X25519MLKEM768</code>) and <code>pq-auth</code> (<code>ML-DSA-65</code>). Builds compiled with <code>--no-default-features</code> retain classical <code>ring</code> support for constrained targets and fail closed (<code>ProviderUnavailable</code>) whenever hybrid TLS or post-quantum authentication is required.</p>
+      <h2>Four independent policy dimensions</h2>
+      <p>Each network carries a versioned security policy (<code>schema_version = 1</code>, monotonic <code>policy_revision</code> with <code>ETag</code> / <code>If-Match</code> optimistic concurrency) covering four independent dimensions; nodes merge network policy with any local security floor by taking the stricter rank per dimension:</p>
       <ul>
-        <li><code>control_tls</code> — HTTPS/WSS links between nodes or clients and the control plane.</li>
-        <li><code>relay_tls_when_used</code> — AnyTLS transport links between nodes and a relay server when a relay path is used.</li>
+        <li><code>control_tls</code> (<code>legacy</code>, <code>verified-tls13</code>, <code>hybrid-preferred</code>, <code>hybrid-required</code>) — protects control-plane HTTPS/WSS links (native TLS or an external TLS 1.3 proxy). Strict modes enforce certificate/hostname verification and disable 0-RTT and session resumption.</li>
+        <li><code>relay_tls_when_used</code> (<code>legacy</code>, <code>verified-tls13</code>, <code>hybrid-preferred</code>, <code>hybrid-required</code>) — protects AnyTLS relay links when a relay path is used, with 0-RTT and session resumption disabled in strict modes.</li>
+        <li><code>peer_confidentiality</code> (<code>legacy</code>, <code>hybrid-preferred</code>, <code>hybrid-required</code>) — controls end-to-end peer tunnel hybrid key establishment and Noise IKpsk2 PSK injection. Under <code>hybrid-preferred</code>, explicit time-bounded <code>legacy_exceptions</code> are supported and never auto-minted; exceptions are rejected under <code>hybrid-required</code>.</li>
+        <li><code>peer_authentication</code> (<code>authenticated-classical</code>, <code>pq-required</code>) — enforces verified NIST FIPS 204 <code>ML-DSA-65</code> enrollment proof-of-possession and mutual peer attestation under <code>pq-required</code>.</li>
       </ul>
-      <p>Hybrid key exchange uses <code>rustls</code> with <code>aws-lc-rs</code> behind the opt-in <code>tls-hybrid</code> build feature. Default builds use classical <code>ring</code> so constrained targets such as static musl and OpenWrt remain portable; requesting <code>hybrid-required</code> on a build without <code>tls-hybrid</code> fails closed with <code>provider_unavailable</code>.</p>
-      <h2>Policy modes</h2>
-      <p>Both <code>control_tls</code> and <code>relay_tls_when_used</code> accept four ordered modes (merging network policy and a device's local floor always takes the stricter rank):</p>
-      <ul>
-        <li><code>legacy</code> — classical TLS behavior; default for networks without an explicit security policy.</li>
-        <li><code>verified-tls13</code> — requires verified TLS 1.3 with certificate chain and hostname checks; disables 0-RTT early data and TLS session resumption so every connection runs a fresh handshake.</li>
-        <li><code>hybrid-preferred</code> — prefers verified TLS 1.3 <code>X25519MLKEM768</code>; classical fallback is permitted only under an explicit, unexpired <code>legacy_exceptions</code> entry and is never auto-created on timeouts, errors, or missing capability.</li>
-        <li><code>hybrid-required</code> — requires verified TLS 1.3 <code>X25519MLKEM768</code> on every fresh handshake. Both endpoints inspect the negotiated group before sending any application bytes and close non-compliant links immediately (<code>tls_group_mismatch</code>, <code>identity_unverified</code>, or <code>provider_unavailable</code>).</li>
-      </ul>
-      <h2>Control-plane termination and verification</h2>
-      <p><code>control-server</code> serves <code>/api/v1</code> over HTTP on loopback or a private address. Deployments using <code>verified-tls13</code>, <code>hybrid-preferred</code>, or <code>hybrid-required</code> terminate TLS 1.3 at an edge reverse proxy supporting <code>X25519MLKEM768</code> with TLS 1.2 and 0-RTT disabled, preserving <code>If-Match</code>, <code>ETag</code>, <code>Authorization</code>, and WebSocket upgrades.</p>
+      <h2>End-to-end peer hybrid carrier</h2>
+      <p>Peers establish hybrid tunnel confidentiality directly between each other using <code>e2e-tls13-x25519mlkem768-exporter-v1</code>—either over direct TCP or tunneled blindly through <code>relay-server</code> via opaque <code>FPQ1</code> frames (the relay forwards opaque ciphertext only and never terminates peer TLS).</p>
+      <p>Both sides enforce mutual TLS 1.3 authentication with ephemeral self-signed X.509 certificates (no external CA required), exchange signed attestations binding <code>(tls_spki_sha256, x25519_pubkey, device_id, generation)</code> with static-DH MAC and <code>ML-DSA-65</code> signatures, export an identical 32-byte key via RFC 8446 §7.5 <code>export_keying_material</code>, and inject it into the WireGuard-compatible Noise IKpsk2 session with bounded TTL rekeying. All data-plane transports (UDP direct, TCP direct, and Relay) inherit this end-to-end hybrid confidentiality.</p>
+      <h2>ML-DSA-65 device identity &amp; fail-closed enforcement</h2>
+      <p>Each device holds a NIST FIPS 204 <code>ML-DSA-65</code> keypair alongside its Curve25519 key (32-byte seed stored with mode <code>0600</code> and zeroized in memory). Enrollment verifies an <code>ML-DSA-65</code> proof-of-possession signature and distributes the 1952-byte <code>pq_public_key</code> to peers for mutual attestation.</p>
+      <p>Any classical-only downgrade under <code>hybrid-required</code>, 1-bit tampered relay-tunneled handshake, missing or invalid <code>ML-DSA-65</code> signature under <code>pq-required</code>, or expired key material aborts admission with zero protected business bytes sent.</p>
+      <h2>Runtime configuration &amp; verification</h2>
+      <p>Enable native hybrid control TLS with <code>FLUXPEER_CONTROL_TLS_CERT</code>, <code>FLUXPEER_CONTROL_TLS_KEY</code>, and <code>FLUXPEER_CONTROL_TLS_MODE</code> (or terminate TLS 1.3 <code>X25519MLKEM768</code> at an external reverse proxy with TLS 1.2 and 0-RTT disabled), and relay AnyTLS with <code>FLUXPEER_RELAY_ANYTLS_ADDR</code> and <code>FLUXPEER_RELAY_TLS_*</code>. Verify an HTTPS control endpoint independently:</p>
       <pre><code>openssl s_client -connect control.example.org:443 -servername control.example.org -tls1_3 -groups X25519MLKEM768 &lt;/dev/null</code></pre>
-      <p>Confirm the handshake reports <code>Protocol: TLSv1.3</code>, <code>Server Temp Key: X25519MLKEM768</code>, and <code>Verify return code: 0 (ok)</code>.</p>
-      <h2>Explicit boundary: peer-to-peer confidentiality</h2>
-      <p>End-to-end peer-to-peer hybrid post-quantum confidentiality is <strong>not yet enabled in production</strong>. Peer-to-peer tunnel sessions continue using classical WireGuard-compatible Noise cryptography.</p>
-      <p>Control-plane TLS and relay AnyTLS protect only the outer transport hop to the control proxy or relay server; relay-link hybrid TLS does not provide end-to-end post-quantum protection between peers, and relay authentication remains pinned to the relay's Noise X25519 public key. Setting <code>peer_confidentiality</code> to <code>hybrid-required</code> fails closed (<code>blocked</code> / <code>peer_channel_unsupported</code>) and forwards zero unqualified business packets.</p>
+      <p>Confirm <code>Protocol: TLSv1.3</code>, <code>Server Temp Key: X25519MLKEM768</code>, and <code>Verify return code: 0 (ok)</code>. Control TLS, relay TLS, peer confidentiality, and peer authentication remain tracked and reported independently.</p>
     `,
     arch: `
       <h2>Architecture</h2>
@@ -102,8 +101,8 @@ fluxpeer uninstall</code></pre>
     `,
     protocol: `
       <h2>Protocol</h2>
-      <p>The mesh data plane uses a WireGuard-compatible Noise session for peer-to-peer tunnels. Control-plane HTTPS/WSS links (<code>control_tls</code>) and AnyTLS relay links (<code>relay_tls_when_used</code>) can independently enforce optional TLS 1.3 <code>X25519MLKEM768</code> under versioned security policies; see <a href="#/docs/usage/security">Hybrid post-quantum TLS</a>.</p>
-      <p>End-to-end peer-to-peer hybrid confidentiality is not yet enabled in production and fails closed if required. Implementation details live in the engine and node repositories on GitHub.</p>
+      <p>The mesh data plane uses a WireGuard-compatible Noise IKpsk2 session across UDP direct, TCP direct, and Relay transports. Under versioned network security policies, peers can establish end-to-end hybrid confidentiality via a mutual TLS 1.3 <code>X25519MLKEM768</code> carrier (over direct TCP or blind opaque <code>FPQ1</code> relay tunnels) with RFC 8446 §7.5 key export into Noise, paired with NIST FIPS 204 <code>ML-DSA-65</code> device authentication and TLS 1.3 <code>X25519MLKEM768</code> on control and relay links.</p>
+      <p>See <a href="#/docs/usage/security">Post-quantum security</a> for policy modes and verification (no FIPS 140 module certification is claimed). Implementation details live in the engine and node repositories on GitHub.</p>
     `,
     build: `
       <h2>Build from source</h2>
@@ -192,32 +191,31 @@ fluxpeer uninstall</code></pre>
       <h2>自托管控制面与中继</h2>
       <p>一个 <code>fluxpeer</code> 二进制即可运行控制面和中继。控制面默认使用本地 SQLite；设置 <code>DATABASE_URL</code> 可切换 PostgreSQL。</p>
       <p>相关环境变量包括 <code>FLUXPEER_CONTROL_ADDR</code>、<code>FLUXPEER_RELAY_ADDR</code>、<code>FLUXPEER_ADMIN_PASSWORD</code>。</p>
-      <p>若要在控制面链路强制启用 TLS 1.3 或后量子混合 TLS（<code>X25519MLKEM768</code>），请将 <code>control-server</code> 绑定到回环地址并在前置反向代理处终止 TLS。策略模式与验证方法见<a href="#/docs/usage/security">后量子混合 TLS</a>。</p>
+      <p>如需在控制面与中继链路启用 TLS 1.3 及后量子混合 TLS（<code>X25519MLKEM768</code>），可通过 <code>FLUXPEER_CONTROL_TLS_CERT</code> / <code>FLUXPEER_CONTROL_TLS_KEY</code> / <code>FLUXPEER_CONTROL_TLS_MODE</code> 启用原生控制面 TLS（或使用前置 TLS 1.3 反向代理），并通过 <code>FLUXPEER_RELAY_TLS_*</code> 配置中继 AnyTLS。完整策略与验证见<a href="#/docs/usage/security">后量子安全</a>。</p>
       <p>使用 <code>fluxpeer ctl</code> 或自托管管理后台管理网络、设备、邀请和路由。</p>
     `,
     security: `
-      <h2>适用范围</h2>
-      <p>Fluxpeer 支持通过版本化网络安全策略（<code>schema_version = 1</code>、单调递增的 <code>policy_revision</code>）在两条传输跳上独立启用基于 RFC 10024 <code>X25519MLKEM768</code> 的可选后量子混合 TLS 1.3：</p>
+      <h2>安全架构与标准原语</h2>
+      <p>Fluxpeer 基于经过验证的标准密码原语（<code>rustls</code> + <code>aws-lc-rs</code>、RFC 10024 <code>X25519MLKEM768</code>、RFC 8446 §7.5 密钥导出与 NIST FIPS 204 <code>ML-DSA-65</code>），在控制面链路、中继跳、节点间端到端隧道与设备身份认证四个层面提供后量子保护，零自创密码学。<strong>Fluxpeer 不宣称 FIPS 140 模块认证。</strong></p>
+      <p>默认服务器、桌面端与 CLI 构建均已启用 <code>tls-hybrid</code>（<code>X25519MLKEM768</code>）与 <code>pq-auth</code>（<code>ML-DSA-65</code>）。使用 <code>--no-default-features</code> 编译的构建保留经典 <code>ring</code> 以兼容受限平台，并在要求混合 TLS 或后量子认证时按 fail-closed 报错 <code>ProviderUnavailable</code>。</p>
+      <h2>四个独立策略维度</h2>
+      <p>每个网络携带版本化安全策略（<code>schema_version = 1</code>、配合 <code>ETag</code> / <code>If-Match</code> 乐观并发控制的单调递增 <code>policy_revision</code>），按四个独立维度管理；节点将网络策略与本地安全下限合并时，每个维度始终取更严格级别：</p>
       <ul>
-        <li><code>control_tls</code> — 节点/客户端与控制面之间的 HTTPS/WSS 链路。</li>
-        <li><code>relay_tls_when_used</code> — 使用中继路径时，节点与中继服务器之间的 AnyTLS 链路。</li>
+        <li><code>control_tls</code>（<code>legacy</code>、<code>verified-tls13</code>、<code>hybrid-preferred</code>、<code>hybrid-required</code>）— 保护控制面 HTTPS/WSS 链路（原生 TLS 或前置 TLS 1.3 反代）。严格模式强制证书与主机名校验，并禁用 0-RTT 与会话恢复。</li>
+        <li><code>relay_tls_when_used</code>（<code>legacy</code>、<code>verified-tls13</code>、<code>hybrid-preferred</code>、<code>hybrid-required</code>）— 使用中继路径时保护 AnyTLS 中继链路，严格模式同样禁用 0-RTT 与会话恢复。</li>
+        <li><code>peer_confidentiality</code>（<code>legacy</code>、<code>hybrid-preferred</code>、<code>hybrid-required</code>）— 控制节点间端到端混合密钥协商与 Noise IKpsk2 PSK 注入。<code>hybrid-preferred</code> 下支持显式、有时限的 <code>legacy_exceptions</code> 且绝不自动签发；<code>hybrid-required</code> 下拒绝任何例外。</li>
+        <li><code>peer_authentication</code>（<code>authenticated-classical</code>、<code>pq-required</code>）— 在 <code>pq-required</code> 下强制校验 NIST FIPS 204 <code>ML-DSA-65</code> 入网所有权证明与节点间双向鉴证。</li>
       </ul>
-      <p>混合密钥交换通过可选构建特性 <code>tls-hybrid</code>（<code>rustls</code> + <code>aws-lc-rs</code>）启用；默认构建使用经典 <code>ring</code>，以保持静态 musl 与 OpenWrt 等受限目标的可移植性。在未编译 <code>tls-hybrid</code> 的构建上要求 <code>hybrid-required</code> 时，会直接 fail-closed 报错 <code>provider_unavailable</code>，不会静默降级。</p>
-      <h2>策略模式</h2>
-      <p><code>control_tls</code> 与 <code>relay_tls_when_used</code> 均支持以下四种由宽到严的模式（网络策略与设备本地下限合并时始终取更严格级别）：</p>
-      <ul>
-        <li><code>legacy</code> — 经典 TLS 行为；未显式配置安全策略的网络默认采用此模式。</li>
-        <li><code>verified-tls13</code> — 要求经证书链与主机名校验的 TLS 1.3；禁用 0-RTT early data 与 TLS 会话恢复，确保每次连接均执行完整新握手。</li>
-        <li><code>hybrid-preferred</code> — 优先协商经校验的 TLS 1.3 <code>X25519MLKEM768</code>；仅在存在显式、未过期的 <code>legacy_exceptions</code> 条目时允许经典回退，超时、错误或能力缺失均不会自动生成例外。</li>
-        <li><code>hybrid-required</code> — 每次新握手必须协商经校验的 TLS 1.3 <code>X25519MLKEM768</code>。双方在发送任何业务字节前检查协商结果，不合规连接立即关闭（<code>tls_group_mismatch</code>、<code>identity_unverified</code> 或 <code>provider_unavailable</code>）。</li>
-      </ul>
-      <h2>控制面 TLS 终止与验证</h2>
-      <p><code>control-server</code> 在回环或内网地址上通过 HTTP 提供 <code>/api/v1</code>。启用 <code>verified-tls13</code>、<code>hybrid-preferred</code> 或 <code>hybrid-required</code> 的部署应在前置边缘反向代理处终止 TLS 1.3（启用 <code>X25519MLKEM768</code>，禁用 TLS 1.2 与 0-RTT），并保留 <code>If-Match</code>、<code>ETag</code>、<code>Authorization</code> 与 WebSocket 升级头。</p>
+      <h2>节点间端到端混合载体</h2>
+      <p>节点之间直接通过 <code>e2e-tls13-x25519mlkem768-exporter-v1</code> 建立端到端混合保密——既可经直连 TCP 运行，也可经 <code>relay-server</code> 通过不透明 <code>FPQ1</code> 帧盲转发（中继只转发密文，绝不终止对端 TLS）。</p>
+      <p>双方使用临时自签 X.509 证书完成双向 TLS 1.3 握手（无需外部 CA），在隧道内交换绑定 <code>(tls_spki_sha256, x25519_pubkey, device_id, generation)</code> 的静态 DH MAC 与 <code>ML-DSA-65</code> 签名鉴证，随后按 RFC 8446 §7.5 <code>export_keying_material</code> 导出一致的 32 字节密钥并注入兼容 WireGuard 的 Noise IKpsk2 会话（具备有限 TTL 轮换）。所有数据面传输（UDP 直连、TCP 直连与中继）均继承该端到端混合保密性。</p>
+      <h2>ML-DSA-65 设备身份与 Fail-Closed 强约束</h2>
+      <p>每台设备在 Curve25519 密钥之外持有 NIST FIPS 204 <code>ML-DSA-65</code> 密钥对（32 字节种子以 <code>0600</code> 权限落盘并在内存中清零）。入网过程校验 <code>ML-DSA-65</code> 所有权证明，由控制面分发 1952 字节 <code>pq_public_key</code> 用于对端双向鉴证。</p>
+      <p>在 <code>hybrid-required</code> 下遇到仅经典降级、中继盲转发握手被篡改 1 比特、<code>pq-required</code> 下缺失或无效 <code>ML-DSA-65</code> 签名，或密钥材料过期时，准入检查立即中止，零业务字节发送。</p>
+      <h2>运行配置与验证</h2>
+      <p>可通过 <code>FLUXPEER_CONTROL_TLS_CERT</code>、<code>FLUXPEER_CONTROL_TLS_KEY</code> 与 <code>FLUXPEER_CONTROL_TLS_MODE</code> 启用原生控制面混合 TLS（或在前置边缘反代终止支持 <code>X25519MLKEM768</code> 的 TLS 1.3 并禁用 TLS 1.2 与 0-RTT），并通过 <code>FLUXPEER_RELAY_ANYTLS_ADDR</code> 与 <code>FLUXPEER_RELAY_TLS_*</code> 启用中继混合 AnyTLS。独立校验控制面 HTTPS 端点：</p>
       <pre><code>openssl s_client -connect control.example.org:443 -servername control.example.org -tls1_3 -groups X25519MLKEM768 &lt;/dev/null</code></pre>
-      <p>确认握手输出包含 <code>Protocol: TLSv1.3</code>、<code>Server Temp Key: X25519MLKEM768</code> 及 <code>Verify return code: 0 (ok)</code>。</p>
-      <h2>明确边界：节点间端到端保密性</h2>
-      <p>端到端节点间后量子混合保密性<strong>尚未在生产环境启用</strong>。节点间隧道会话继续使用兼容 WireGuard 的经典 Noise 加密。</p>
-      <p>控制面 TLS 与中继 AnyTLS 仅保护节点到控制面代理或中继服务器的外层传输跳；中继链路混合 TLS 不构成节点间端到端后量子保护，中继身份认证也仍固定绑定至中继的 Noise X25519 公钥。将 <code>peer_confidentiality</code> 设为 <code>hybrid-required</code> 时会按 fail-closed 阻断（<code>blocked</code> / <code>peer_channel_unsupported</code>），转发 0 个不合规业务数据包。</p>
+      <p>确认输出包含 <code>Protocol: TLSv1.3</code>、<code>Server Temp Key: X25519MLKEM768</code> 与 <code>Verify return code: 0 (ok)</code>。控制面 TLS、中继 TLS、节点间保密性与节点认证始终独立追踪并分别上报。</p>
     `,
     arch: `
       <h2>架构</h2>
@@ -225,8 +223,8 @@ fluxpeer uninstall</code></pre>
     `,
     protocol: `
       <h2>协议</h2>
-      <p>网状数据面使用兼容 WireGuard 的 Noise 会话建立节点间隧道。控制面 HTTPS/WSS 链路（<code>control_tls</code>）与 AnyTLS 中继链路（<code>relay_tls_when_used</code>）可通过版本化安全策略独立启用可选的 TLS 1.3 <code>X25519MLKEM768</code>，详见<a href="#/docs/usage/security">后量子混合 TLS</a>。</p>
-      <p>端到端节点间后量子混合保密性尚未在生产环境启用，若强制要求会按 fail-closed 阻断。具体实现细节见 GitHub 上的 engine 与 node 源码。</p>
+      <p>网状数据面在 UDP 直连、TCP 直连与中继传输上运行兼容 WireGuard 的 Noise IKpsk2 会话。在版本化网络安全策略下，节点可通过双向 TLS 1.3 <code>X25519MLKEM768</code> 载体（经直连 TCP 或中继不透明 <code>FPQ1</code> 帧盲转发）结合 RFC 8446 §7.5 密钥导出注入 Noise 获得端到端混合保密，配合 NIST FIPS 204 <code>ML-DSA-65</code> 设备认证以及控制面/中继 TLS 1.3 <code>X25519MLKEM768</code>。</p>
+      <p>策略模式与验证方式见<a href="#/docs/usage/security">后量子安全</a>（不宣称 FIPS 140 模块认证）。具体实现细节见 GitHub 上的 engine 与 node 源码。</p>
     `,
     build: `
       <h2>从源码构建</h2>

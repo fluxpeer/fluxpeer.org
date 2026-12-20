@@ -1,6 +1,6 @@
 <script>
   import { t } from '../i18n.js'
-  import { Network, Waypoints, Server, Terminal, Router, Cpu, Boxes, Gauge, MonitorSmartphone, Split, Shuffle, ExternalLink, ShieldCheck, ShieldAlert } from '@lucide/svelte'
+  import { Network, Waypoints, Server, Terminal, Router, Cpu, Boxes, Gauge, MonitorSmartphone, Split, Shuffle, ExternalLink, ShieldCheck, Lock, KeyRound } from '@lucide/svelte'
   let { lang } = $props()
   const tr = (k) => t(lang, k)
 
@@ -25,7 +25,8 @@
   ]
   const security = [
     { icon: ShieldCheck, t: 'security.links.t', d: 'security.links.d' },
-    { icon: ShieldAlert, t: 'security.boundary.t', d: 'security.boundary.d' },
+    { icon: Lock, t: 'security.e2e.t', d: 'security.e2e.d' },
+    { icon: KeyRound, t: 'security.auth.t', d: 'security.auth.d' },
   ]
   const family = [
     { name: 'sylvode.org', k: 'eco.sylvode', href: 'https://sylvode.org' },
@@ -80,7 +81,7 @@
   </div>
 </section>
 
-<!-- Hybrid post-quantum TLS -->
+<!-- Post-quantum security -->
 <section class="mx-auto max-w-6xl px-5 py-16 border-t border-line">
   <div class="flex flex-wrap items-baseline justify-between gap-4">
     <div>
@@ -91,7 +92,7 @@
       {tr('security.link')}
     </a>
   </div>
-  <div class="mt-8 grid md:grid-cols-2 gap-5">
+  <div class="mt-8 grid md:grid-cols-3 gap-5">
     {#each security as item}
       <div class="rounded-[10px] border border-line bg-card p-6">
         <div class="inline-flex h-8 w-8 items-center justify-center rounded-[6px] bg-surface text-fg">
