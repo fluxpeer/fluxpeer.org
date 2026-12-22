@@ -12,7 +12,7 @@ export const docs = {
       </ol>
     `,
     install: `
-      <h2>Install (v0.9.0-beta.3)</h2>
+      <h2>Install (v0.9.5-beta.1)</h2>
       <p>fluxpeer ships prebuilt static Linux (musl), macOS, and Windows binaries, plus native <code>.deb</code>, <code>.rpm</code>, <code>.dmg</code>, and Windows installers. Default node configuration lives in <code>/etc/fluxpeer</code>.</p>
       <p><strong>Linux / macOS one-line install:</strong></p>
       <pre><code>curl -fsSL https://raw.githubusercontent.com/fluxpeer/fluxpeer/next/scripts/install.sh | sh</code></pre>
@@ -134,7 +134,7 @@ fluxpeer uninstall</code></pre>
       </ol>
     `,
     install: `
-      <h2>安装（v0.9.0-beta.3）</h2>
+      <h2>安装（v0.9.5-beta.1）</h2>
       <p>fluxpeer 提供 Linux（musl 静态构建）、macOS、Windows 预编译二进制，以及原生 <code>.deb</code>、<code>.rpm</code>、<code>.dmg</code> 与 Windows 安装器。默认节点配置目录为 <code>/etc/fluxpeer</code>。</p>
       <p><strong>Linux / macOS 一键安装：</strong></p>
       <pre><code>curl -fsSL https://raw.githubusercontent.com/fluxpeer/fluxpeer/next/scripts/install.sh | sh</code></pre>

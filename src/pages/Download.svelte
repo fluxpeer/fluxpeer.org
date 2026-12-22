@@ -4,8 +4,8 @@
   let { lang } = $props()
   const tr = (k) => t(lang, k)
 
-  const BETA_TAG = 'v0.9.0-beta.3'
-  const PKG_VER = '0.9.0.beta.3'
+  const BETA_TAG = 'v0.9.5-beta.1'
+  const PKG_VER = '0.9.5.beta.1'
   let copiedId = $state('')
 
   async function copyCmd(id, cmd) {
