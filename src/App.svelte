@@ -125,7 +125,7 @@
         <div class="text-sm font-semibold mb-3 text-fg">{tr('footer.ecosystem')}</div>
         <ul class="space-y-2.5 text-sm text-muted">
           <li><a class="hover:text-fg" href="https://sylvode.org" target="_blank" rel="noreferrer">sylvode.org</a></li>
-          <li><a class="hover:text-fg" href="https://openprx.dev" target="_blank" rel="noreferrer">openprx</a></li>
+          <li><a class="hover:text-fg" href="https://docs.sylvode.org" target="_blank" rel="noreferrer">docs.sylvode.org</a></li>
           <li><a class="hover:text-fg" href="https://ramflux.org" target="_blank" rel="noreferrer">ramflux</a></li>
         </ul>
       </div>

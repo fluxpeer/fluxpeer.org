@@ -86,7 +86,7 @@ const en = {
   'eco.desc':
     'fluxpeer is the mesh networking layer of the Sylvode (sylvode.org) open-source product family — a self-hostable, Rust-first infrastructure ecosystem built to run privately end to end.',
   'eco.sylvode': 'The Sylvode open-source product family and community hub.',
-  'eco.openprx': 'Open infrastructure for autonomous, AI-driven software.',
+  'eco.docs': 'Documentation for Sylvode, PRX, Tensvode, WAF, SD, and Dist.',
   'eco.ramflux': 'End-to-end encrypted, federated messaging.',
   'eco.fluxpeer': 'The mesh networking layer connecting devices across the stack.',
   'eco.link': 'Visit sylvode.org',
@@ -225,7 +225,7 @@ const zh = {
   'eco.desc':
     'fluxpeer 是 Sylvode (sylvode.org) 开源产品家族的组网连接层——一套以 Rust 为核心、可自托管、端到端私有运行的基础设施体系。',
   'eco.sylvode': 'Sylvode 开源产品家族与社区主页。',
-  'eco.openprx': '面向 AI 自治软件的开放基础设施。',
+  'eco.docs': 'Sylvode、PRX、Tensvode、WAF、SD 与 Dist 官方文档。',
   'eco.ramflux': '端到端加密的联邦化通讯。',
   'eco.fluxpeer': '连接各端设备的 mesh 组网层。',
   'eco.link': '访问 sylvode.org',

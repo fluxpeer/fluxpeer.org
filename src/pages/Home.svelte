@@ -31,7 +31,7 @@
   const family = [
     { name: 'sylvode.org', k: 'eco.sylvode', href: 'https://sylvode.org' },
     { name: 'fluxpeer', k: 'eco.fluxpeer', href: '#/', current: true },
-    { name: 'openprx', k: 'eco.openprx', href: 'https://openprx.dev' },
+    { name: 'docs.sylvode.org', k: 'eco.docs', href: 'https://docs.sylvode.org' },
     { name: 'ramflux', k: 'eco.ramflux', href: 'https://ramflux.org' },
   ]
 </script>
