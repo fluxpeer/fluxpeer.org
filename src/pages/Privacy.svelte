@@ -15,6 +15,12 @@
 <section class="mx-auto max-w-4xl px-5 py-16">
   <h1 class="text-3xl font-semibold text-fg">{tr('privacy.title')}</h1>
   <p class="mt-3 text-muted leading-relaxed">{tr('privacy.subtitle')}</p>
+  <div class="mt-4 flex flex-wrap gap-3 text-sm">
+    <a href="/privacy" class="rounded-[6px] border border-line-strong px-3 py-1.5 font-medium text-fg hover:bg-surface">Full Privacy Policy</a>
+    <a href="/terms" class="rounded-[6px] border border-line-strong px-3 py-1.5 font-medium text-fg hover:bg-surface">Terms of Use</a>
+    <a href="/account-deletion" class="rounded-[6px] border border-line-strong px-3 py-1.5 font-medium text-fg hover:bg-surface">Data Deletion</a>
+    <a href="/support" class="rounded-[6px] border border-line-strong px-3 py-1.5 font-medium text-fg hover:bg-surface">Support</a>
+  </div>
 
   <div class="mt-8 space-y-4">
     {#each sections as section}

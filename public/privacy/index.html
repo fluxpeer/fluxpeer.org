@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Fluxpeer</title>
+<meta name="description" content="Fluxpeer Privacy Policy covering no-logs mesh VPN encryption, Android VpnService and iOS NetworkExtension usage, zero telemetry, GDPR/UK GDPR/CCPA rights, and self-hosted control planes. Operator: Sylvode LLC.">
+<link rel="canonical" href="https://fluxpeer.org/privacy">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>
+try{var t=localStorage.getItem('fp_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}
+</script>
+<style>
+:root{color-scheme:dark;--page:#0a0b0e;--alt:#111318;--text:#f5f7fa;--text2:#98a0ae;--line:#272c37;--strong:#3e4554}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--page:#f7f8fa;--alt:#eff1f5;--text:#0f1115;--text2:#525866;--line:#d5dbe5;--strong:#bac2d0}}
+:root[data-theme="light"]{color-scheme:light;--page:#f7f8fa;--alt:#eff1f5;--text:#0f1115;--text2:#525866;--line:#d5dbe5;--strong:#bac2d0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text);font:400 1.03rem/1.7 system-ui,-apple-system,'Segoe UI','PingFang SC','Noto Sans CJK SC',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--strong);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--text)}
+.wrap{max-width:800px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 16px;min-height:60px;padding-top:10px;padding-bottom:10px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:650;font-size:1.05rem;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem}
+nav a{text-decoration:none;color:var(--text2)}
+nav a:hover,nav a[aria-current="page"]{color:var(--text)}
+main{padding:52px 0 72px}
+.eyebrow{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text2);margin:0 0 14px}
+h1{font-size:clamp(1.9rem,4.5vw,2.6rem);font-weight:650;line-height:1.1;letter-spacing:-.025em;margin:0 0 12px}
+.meta{color:var(--text2);font-size:.92rem;margin:0 0 28px}
+h2{font-size:1.22rem;font-weight:600;margin:38px 0 12px;padding-top:26px;border-top:1px solid var(--line)}
+p{margin:0 0 14px}
+ul{padding-left:20px;margin:8px 0 16px}
+li{margin:6px 0}
+code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.88em}
+.callout{background:var(--alt);border:1px solid var(--line);border-left:3px solid var(--strong);border-radius:8px;padding:16px 18px;margin:20px 0 24px;font-size:.95rem}
+.callout p:last-child{margin-bottom:0}
+.table-wrap{overflow-x:auto;margin:16px 0 20px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.55}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);background:var(--alt);border-top:1px solid var(--line)}
+footer{border-top:1px solid var(--line);background:var(--alt);color:var(--text2);font-size:.875rem;padding:28px 0}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px}
+.foot-links a{text-decoration:none;color:var(--text2)}
+.foot-links a:hover{color:var(--text);text-decoration:underline}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" width="24" height="24" alt=""><span>fluxpeer</span></a>
+  <nav aria-label="Primary">
+    <a href="/">Home</a>
+    <a href="/#/docs">Docs</a>
+    <a href="/privacy" aria-current="page">Privacy</a>
+    <a href="/terms">Terms</a>
+    <a href="/account-deletion">Data Deletion</a>
+    <a href="/support">Support</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <p class="eyebrow">Sylvode LLC · privacy policy</p>
+  <h1>Fluxpeer Privacy Policy</h1>
+  <p class="meta">Effective date: December 23, 2026 · Last updated: December 23, 2026 · Operator: Sylvode LLC</p>
+
+  <p>Fluxpeer is open-source, WireGuard-compatible encrypted mesh VPN software developed and published by <strong>Sylvode LLC</strong>. Official Fluxpeer client applications (iOS, Android, macOS, Windows, and Linux) are designed for strict data minimization and verifiable zero-telemetry operation: Sylvode LLC does not collect, inspect, log, sell, or share your browsing history, DNS queries, traffic payloads, or device identifiers.</p>
+
+  <div class="callout">
+    <p><strong>VPN Service Disclosure (Android <code>VpnService</code> &amp; iOS <code>NEPacketTunnelProvider</code>):</strong> Fluxpeer uses Android’s <code>VpnService</code> and Apple’s <code>NEPacketTunnelProvider</code> strictly to create a local, device-level encrypted mesh tunnel connecting your device to peer devices and relays inside networks you explicitly join via invite token or configuration. All tunnel traffic is encrypted end-to-end using WireGuard/Noise (with optional post-quantum hybrid key exchange). Default routing is split-tunnel for joined mesh subnets (<code>allowed_ips</code>) unless you explicitly enable full-tunnel Exit Node routing. Fluxpeer never redirects, injects, logs, or monetizes user traffic.</p>
+  </div>
+
+  <h2>1. Data controller and scope</h2>
+  <p>For the purposes of the EU General Data Protection Regulation (GDPR), UK GDPR, California Consumer Privacy Act / CPRA, Apple App Store Guideline 5.4, and Google Play Developer Program Policies, the publisher of official Fluxpeer client applications and <code>fluxpeer.org</code> is:</p>
+  <ul>
+    <li><strong>Operator / Data Controller:</strong> Sylvode LLC</li>
+    <li><strong>Privacy, GDPR &amp; Compliance Inquiries:</strong> <a href="mailto:info@sylvode.org">info@sylvode.org</a></li>
+    <li><strong>Security &amp; Vulnerability Reports:</strong> <a href="mailto:security@fluxpeer.org">security@fluxpeer.org</a> · <a href="mailto:soc@sylvode.org">soc@sylvode.org</a></li>
+  </ul>
+  <p><strong>Self-hosted and third-party control planes.</strong> Fluxpeer does not operate a mandatory centralized user account database. You join networks hosted on a control plane and relay infrastructure operated by yourself, your organization, or a network administrator you choose. That network operator—not Sylvode LLC—is the independent data controller for device enrollment metadata processed by their servers.</p>
+
+  <h2>2. Information we do not collect</h2>
+  <ul>
+    <li><strong>No browsing or traffic logs.</strong> Sylvode LLC has no visibility into the websites you visit, DNS lookups, packet contents, or destination IP addresses traversing your encrypted mesh tunnel.</li>
+    <li><strong>No personal account registration.</strong> Official Fluxpeer apps do not ask for your name, email address, phone number, payment card, or government ID.</li>
+    <li><strong>No advertising, analytics, or third-party trackers.</strong> Official Fluxpeer apps contain zero advertising SDKs, zero analytics/telemetry SDKs, zero cross-app tracking, zero crash reporting services, and zero runtime third-party font fetches (all UI fonts are bundled offline). Store builds never phone home for self-updates.</li>
+    <li><strong>No selling or sharing of personal data.</strong> Sylvode LLC does not sell or share personal data for behavioral advertising under CCPA/CPRA or any other law.</li>
+  </ul>
+
+  <h2>3. On-device data and system permissions</h2>
+  <p>To operate the encrypted mesh tunnel locally on your device, Fluxpeer stores minimal configuration locally and requests only the OS permissions strictly required for user-initiated features:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Permission / Local Storage</th>
+          <th>Purpose</th>
+          <th>Transmitted to Sylvode LLC?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>VPN Tunnel</strong><br>Android <code>VpnService</code> / iOS <code>NEPacketTunnelProvider</code></td>
+          <td>Establishes the local virtual network interface and routes encrypted mesh traffic for networks you explicitly join.</td>
+          <td><strong>No.</strong> Encrypted packets travel only between your peers and your chosen network’s relays.</td>
+        </tr>
+        <tr>
+          <td><strong>Encrypted Local Credentials</strong><br>iOS Keychain &amp; App Group / Android Keystore &amp; Encrypted SharedPreferences</td>
+          <td>Stores per-network device private keys, post-quantum seeds, bearer auth tokens, and local tunnel preferences (MTU, DNS, excluded subnets, theme, language).</td>
+          <td><strong>No.</strong> Private keys never leave your device.</td>
+        </tr>
+        <tr>
+          <td><strong>Camera</strong> (optional)</td>
+          <td>Scans <code>fp://join/…</code> invite QR codes only when you open the QR scanner. No photos or videos are recorded, stored, or uploaded.</td>
+          <td><strong>No.</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Local Network</strong> (iOS)</td>
+          <td>Discovers and connects directly to mesh peers on the same LAN without hairpinning through an external relay.</td>
+          <td><strong>No.</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Notifications &amp; Foreground Service</strong> (Android / iOS)</td>
+          <td>Displays the persistent OS notification required by Android for active VPN foreground services and optional connection status alerts.</td>
+          <td><strong>No.</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>4. Network enrollment metadata (your chosen control server)</h2>
+  <p>When you redeem an invite token (<code>fp://join/…</code>), the Fluxpeer app sends your device’s public key, user-chosen device label, and enrollment token directly to the control server embedded in that invite. The control server assigns an overlay IP address and exchanges peer endpoint metadata needed to establish encrypted tunnels. Consult your network administrator’s privacy policy if you join a third-party network.</p>
+
+  <h2>5. Data retention and deletion</h2>
+  <p>You control all local data stored by Fluxpeer:</p>
+  <ul>
+    <li>Leaving any network inside the app immediately stops its tunnel, removes its OS VPN profile, and erases its local private keys and enrollment tokens.</li>
+    <li>You can erase all local networks, settings, and cached state at any time via <strong>Me → Privacy &amp; Data → Clear all local data</strong> or by uninstalling the app.</li>
+    <li>See our <a href="/account-deletion">Data &amp; Device Deletion Guide</a> for full mobile and self-hosted server revocation steps.</li>
+  </ul>
+
+  <h2>6. Minimum age and international privacy rights</h2>
+  <p>Fluxpeer is not directed to children under 13 (or under 16 in the EEA/UK where applicable). Because Sylvode LLC does not maintain central user accounts or traffic logs for Fluxpeer apps, you already exercise direct control over your local data on-device. For any GDPR, UK GDPR, CCPA/CPRA, or EU DSA request concerning Sylvode-operated services or official app distributions, email <a href="mailto:info@sylvode.org">info@sylvode.org</a>.</p>
+
+  <h2>7. Changes to this policy</h2>
+  <p>We may update this Privacy Policy to reflect protocol, platform, or regulatory changes. The effective date at the top of this page indicates the latest revision, and source history is publicly auditable on <a href="https://github.com/fluxpeer" target="_blank" rel="noreferrer">GitHub</a>.</p>
+</main>
+
+<footer><div class="wrap">
+  <div>© 2026 Sylvode LLC · Fluxpeer open-source mesh networking (BSD-3 core · AGPL-3.0 clients)</div>
+  <div class="foot-links">
+    <a href="/">Home</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+    <a href="/account-deletion">Data Deletion</a>
+    <a href="/support">Support</a>
+    <a href="https://sylvode.org" target="_blank" rel="noreferrer">sylvode.org</a>
+  </div>
+</div></footer>
+</body>
+</html>
