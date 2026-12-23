@@ -49,7 +49,7 @@
       <div class="hidden md:flex items-center gap-6 text-sm text-muted ms-3">
         <a href="#/docs" class:text-fg={section === 'docs'} class:font-medium={section === 'docs'} class="hover:text-fg transition-colors">{tr('nav.docs')}</a>
         <a href="#/download" class:text-fg={section === 'download'} class:font-medium={section === 'download'} class="hover:text-fg transition-colors">{tr('nav.download')}</a>
-        <a href="#/privacy" class:text-fg={section === 'privacy'} class:font-medium={section === 'privacy'} class="hover:text-fg transition-colors">{tr('nav.privacy')}</a>
+        <a href="/privacy" class:text-fg={section === 'privacy'} class:font-medium={section === 'privacy'} class="hover:text-fg transition-colors">{tr('nav.privacy')}</a>
       </div>
       <div class="flex-1"></div>
       <div class="hidden sm:inline-flex items-center gap-0.5 rounded-[6px] border border-line-soft bg-surface p-0.5 text-xs" role="group" aria-label="Theme">
@@ -73,7 +73,7 @@
       <div class="md:hidden border-t border-line bg-nav px-5 py-4 flex flex-col gap-3.5 text-sm">
         <a href="#/docs" class="text-muted hover:text-fg">{tr('nav.docs')}</a>
         <a href="#/download" class="text-muted hover:text-fg">{tr('nav.download')}</a>
-        <a href="#/privacy" class="text-muted hover:text-fg">{tr('nav.privacy')}</a>
+        <a href="/privacy" class="text-muted hover:text-fg">{tr('nav.privacy')}</a>
         <a href="https://github.com/fluxpeer" target="_blank" rel="noreferrer" class="text-muted hover:text-fg">{tr('nav.github')}</a>
         <div class="inline-flex w-fit items-center gap-0.5 rounded-[6px] border border-line-soft bg-surface p-0.5 text-xs">
           <button class="rounded-[4px] px-2 py-1 {theme === 'system' ? 'border border-line bg-card text-fg font-medium' : 'text-muted'}" onclick={() => (theme = 'system')}>{tr('theme.system')}</button>
@@ -110,7 +110,10 @@
         <ul class="space-y-2.5 text-sm text-muted">
           <li><a class="hover:text-fg" href="#/docs">{tr('nav.docs')}</a></li>
           <li><a class="hover:text-fg" href="#/download">{tr('nav.download')}</a></li>
-          <li><a class="hover:text-fg" href="#/privacy">{tr('footer.privacy')}</a></li>
+          <li><a class="hover:text-fg" href="/privacy">{tr('footer.privacy')}</a></li>
+          <li><a class="hover:text-fg" href="/terms">Terms</a></li>
+          <li><a class="hover:text-fg" href="/account-deletion">Data Deletion</a></li>
+          <li><a class="hover:text-fg" href="/support">Support</a></li>
         </ul>
       </div>
       <div>

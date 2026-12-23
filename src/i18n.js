@@ -138,8 +138,8 @@ const en = {
   'docs.dev.contrib': 'Contributing',
   'docs.placeholder': 'This page is being written. Documentation is coming soon.',
 
-  'privacy.title': 'Privacy & Permissions',
-  'privacy.subtitle': 'A plain-language summary, not formal legal text. If you self-host, your data is your responsibility.',
+  'privacy.title': 'Privacy Policy',
+  'privacy.subtitle': 'Fluxpeer is published by Sylvode LLC with strict data minimization, verifiable zero telemetry, and no browsing or traffic logs.',
   'privacy.nologs.t': 'No logs, verifiable',
   'privacy.nologs.d': 'The data plane uses WireGuard/Noise. Relays forward encrypted traffic and cannot decrypt it. The source is open so you can audit logging behavior yourself.',
   'privacy.selfhost.t': 'Self-hosted means your data stays with you',
@@ -277,8 +277,8 @@ const zh = {
   'docs.dev.contrib': '贡献指南',
   'docs.placeholder': '本页编写中，文档即将上线。',
 
-  'privacy.title': '隐私与权限',
-  'privacy.subtitle': '这是一份朴素说明，不是正式法律文本。自托管时，你的数据由你自己负责。',
+  'privacy.title': '隐私政策',
+  'privacy.subtitle': 'Fluxpeer 由 Sylvode LLC 发布，遵循最小化数据原则、可审计零遥测与无流量日志承诺。',
   'privacy.nologs.t': '无日志，可验证',
   'privacy.nologs.d': '数据面使用 WireGuard/Noise。中继只转发密文，无法解密。源码开放，你可以自行审计是否记录日志。',
   'privacy.selfhost.t': '自托管 = 数据不离开你',
