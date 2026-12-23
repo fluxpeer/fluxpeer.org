@@ -121,7 +121,7 @@
           <div class="flex items-center gap-2 rounded-lg border border-line bg-bg px-3 py-2">
             <code dir="ltr" class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-xs text-fg">{q.cmd}</code>
             <button
-              class="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg bg-surface px-2.5 text-xs font-medium text-fg hover:bg-selected transition-colors"
+              class="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg border border-line-strong bg-surface px-2.5 text-xs font-medium text-fg hover:bg-selected transition-colors cursor-pointer"
               onclick={() => copyCmd(q.id, q.cmd)}
             >
               {#if copiedId === q.id}<Check size={12} class="text-ok" /> {tr('dl.copied')}{:else}<Copy size={12} /> {tr('dl.copy')}{/if}
